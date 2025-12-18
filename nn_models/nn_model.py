@@ -1,4 +1,3 @@
-# fixed_pybamm_nn_sim_full.py
 import numpy as np
 from tqdm import trange
 import pybamm

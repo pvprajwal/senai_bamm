@@ -17,5 +17,11 @@ setup(
     python_requires='>=3.7',
     install_requires=[
         "pybamm>=22.0",  
+        "numpy",
+        "pandas",
+        "matplotlib",
+        "torch",
+        "joblib",
+        "scikit-learn"
     ],
 )
