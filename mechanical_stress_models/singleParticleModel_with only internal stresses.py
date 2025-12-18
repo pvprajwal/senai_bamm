@@ -80,23 +80,22 @@ voltage = U_p(c_surf_p) - U_n(c_surf_n) + eta_p - eta_n
 
 # Governing equations
 
-dc_e_n_dr = pybamm.grad(c_e_n)
-d2c_e_n_dr2 = pybamm.div(pybamm.grad(c_e_n))
-dc_e_n_dt = D_n * (d2c_e_n_dr2 + 2 / r_neg * dc_e_n_dr + theta * dc_e_n_dr**2 + theta * c_e_n * (d2c_e_n_dr2 + 2 / r_neg * dc_e_n_dr))
-# dc_e_n_dt = -pybamm.div(-D_n * (1 + theta * c_e_n) * dc_e_n_dr)
+# dc_e_n_dr = pybamm.grad(c_e_n)
+# d2c_e_n_dr2 = pybamm.div(pybamm.grad(c_e_n))
+# dc_e_n_dt = D_n * (d2c_e_n_dr2 + 2 / r_neg * dc_e_n_dr + theta * dc_e_n_dr**2 + theta * c_e_n * (d2c_e_n_dr2 + 2 / r_neg * dc_e_n_dr))
+# # dc_e_n_dt = -pybamm.div(-D_n * (1 + theta * c_e_n) * dc_e_n_dr)
 
-dc_e_p_dr = pybamm.grad(c_e_p)
-d2c_e_p_dr2 = pybamm.div(pybamm.grad(c_e_p))
-# dc_e_p_dt = -pybamm.div(-D_p * (1 + theta * c_e_p) * dc_e_p_dr)
-dc_e_p_dt = D_p * (d2c_e_p_dr2 + 2 / r_pos * dc_e_p_dr + theta * dc_e_p_dr**2 + theta * c_e_p * (d2c_e_p_dr2 + 2 / r_pos * dc_e_p_dr))
+# dc_e_p_dr = pybamm.grad(c_e_p) # grad evaluates at the edges (21)
+# d2c_e_p_dr2 = pybamm.div(pybamm.grad(c_e_p)) # div takes the values at edges at evaluates at nodes (20)
+# dc_e_p_dt = D_p * (d2c_e_p_dr2 + 2 / r_pos * dc_e_p_dr + theta * dc_e_p_dr**2 + theta * c_e_p * (d2c_e_p_dr2 + 2 / r_pos * dc_e_p_dr))
 
-# Flux on edges 
-N_n = -D_n * (1 + theta * c_e_n) * pybamm.grad(c_e_n)
-N_p = -D_p * (1 + theta * c_e_p) * pybamm.grad(c_e_p)
+# FLUX on edges (21)
+N_n = D_n * (1 + theta * c_e_n) * pybamm.grad(c_e_n)
+N_p = D_p * (1 + theta * c_e_p) * pybamm.grad(c_e_p)
 
-#pyba
-dc_e_n_dt = -pybamm.div(N_n)
-dc_e_p_dt = -pybamm.div(N_p)
+#pybam div
+dc_e_n_dt = pybamm.div(N_n)
+dc_e_p_dt = pybamm.div(N_p)
 
 model.rhs = {c_e_n: dc_e_n_dt,
              c_e_p: dc_e_p_dt}
@@ -140,7 +139,7 @@ Q_p = pybamm.Scalar(F * eps_s_p * L_p) * (pybamm.Scalar(c_p_max) - c_e_p)
 model.variables = {
     # Negative electrode
     "Concentration of Negative particle": c_e_n,
-    "Flux of Lithium ions in Negative electrode": dc_e_n_dr,
+    # "Flux of Lithium ions in Negative electrode": dc_e_n_dr,
     "Rate of change of concentration in negative electrode": dc_e_n_dt,
     "Discharge capacity (negative) [A.h]": Q_n,
     #"Total lithium in negative electrode [mol]": pybamm.Scalar(F * eps_s_n * L_n) * (pybamm.Scalar(c_n_max) - c_e_n),
@@ -150,7 +149,7 @@ model.variables = {
 
     # Positive electrode
     "Concentration of Positive particle": c_e_p,
-    "Flux of Lithium ions in Positive electrode": dc_e_p_dr,
+    # "Flux of Lithium ions in Positive electrode": dc_e_p_dr,
     "Rate of change of concentration in positive electrode": dc_e_p_dt,
     "Discharge capacity (positive) [A.h]": Q_p,
     #"Total lithium in positive electrode [mol]": pybamm.Scalar(F * eps_s_p * L_p) * (pybamm.Scalar(c_p_max) - c_e_p),
@@ -306,9 +305,3 @@ ax2.ticklabel_format(style='sci', axis='y', scilimits=(0,0))
 
 plt.tight_layout()
 plt.show()
-
-
-
-
-
-
