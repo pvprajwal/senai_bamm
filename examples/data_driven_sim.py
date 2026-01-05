@@ -56,3 +56,4 @@ sim = sb.Simulator(
 
 sim.run()
 sim.plot_results()
+sim.save_results("data_driven_simulation_results.parquet")

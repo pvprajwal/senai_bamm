@@ -1,5 +1,6 @@
 import numpy as np
 import pybamm
+import pandas as pd
 
 class Simulator:
     def __init__(self, model, parameter_values=pybamm.ParameterValues("Chen2020"), controller_fn=(lambda state: {"current": 0.0}), total_steps=360):
@@ -95,3 +96,20 @@ class Simulator:
             "Current [A]",
             "Discharge capacity [A.h]"
         ])
+    
+    def save_results(self, filename="simulation_results.parquet"):
+
+        data = {
+            "Time [s]": self.logged_times,
+            "Voltage [V]": self.logged_voltages,
+            "Current [A]": self.logged_currents,
+            "Discharge Capacity [A.h]": self.logged_soc,
+            "Target Voltage [V]": self.target_profile
+        }
+
+        df = pd.DataFrame(data)
+
+        df.to_parquet(filename, index=False)
+        print(f"Data successfully saved to {filename}")
+        print(f"Shape: {df.shape}")
+        print(f"Columns: {list(df.columns)}")

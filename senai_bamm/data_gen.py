@@ -183,7 +183,9 @@ def make_experiment(protocol_name, C_rate, V_min=2.5, V_max=4.2, rest_time="60 m
 def generateData(output_file="battery_dataset_experiments.parquet", 
                  temperatures=None, 
                  c_rates=None, 
-                 protocols=None):
+                 protocols=None,
+                 filetype="parquet"
+                 ):
     
     # Defaults if not provided (matching your script)
     if temperatures is None:
@@ -282,7 +284,11 @@ def generateData(output_file="battery_dataset_experiments.parquet",
 
     # Save
     dataset = pd.concat(results, ignore_index=True)
-    dataset.to_parquet(output_file, index=False)
-    print(f"Dataset saved to {output_file}")
-    
+    if filetype == "csv":
+        output_file = output_file.replace('.parquet', '.csv')
+        dataset.to_csv(output_file, index=False)
+        print(f"Dataset saved to {output_file}")
+    else:
+        dataset.to_parquet(output_file, index=False)
+        print(f"Dataset saved to {output_file}")
     return dataset
