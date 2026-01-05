@@ -18,5 +18,5 @@ venv/
 .vscode/
 .idea/
 *.pyc
-debug.py
 *.parquet
+debug.py
