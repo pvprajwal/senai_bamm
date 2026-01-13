@@ -1,6 +1,6 @@
-# senai_bamm
+# SENAI-BaMM
 
-**senai_bamm** is an extension of the [PyBaMM](https://github.com/pybamm-team/PyBaMM) package for advanced battery modelling.
+**SENAI-BaMM** is an extension of the [PyBaMM](https://github.com/pybamm-team/PyBaMM) package for advanced battery modelling.
 
 Developed by SENAI Labs @ IIT Madras
 
